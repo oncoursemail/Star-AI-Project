@@ -80,7 +80,7 @@ jobs:
       - name: Documentation-only change, React checks not needed
         if: ${{ steps.scope.outputs.docs_only == 'true' }}
         run: echo "::notice::Documentation-only change (scripts/ci_changed_scope.py); React checks skipped"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ steps.scope.outputs.docs_only != 'true' }}
         with:
           node-version: '22'
@@ -148,7 +148,7 @@ jobs:
       # Self-hosted runners keep the tool-cache Python between jobs: give this job its own venv.
       - name: Fresh Python environment for this job
         run: python -c "import os,venv; d=os.path.join(os.environ['RUNNER_TEMP'],'job-venv'); venv.create(d, with_pip=True); open(os.environ['GITHUB_PATH'],'a').write(os.path.join(d,'Scripts' if os.name=='nt' else 'bin')+chr(10))"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       # No third-party packages on purpose: their stubs change between releases, so the
